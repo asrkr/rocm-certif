@@ -7,6 +7,9 @@ __global__ void hello() {
 
 int main() {
     hello<<<1, 1>>>();
-    hipDeviceSynchronize();
+    hipError_t status = hipDeviceSynchronize();
+    if (status != hipSuccess) {
+        std::fprintf(stderr, "Erreur HIP : %s\n", hipGetErrorString(status));
+    }
     return 0;
 }
