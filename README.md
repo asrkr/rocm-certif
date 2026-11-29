@@ -88,7 +88,7 @@ hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
     - [x] `printf` avec un seul thread GPU
     - [x] Afficher les indices de threads dans plusieurs blocs
     - [x] Allocation d'un tableau sur GPU, copie, libération
-    - [ ] Addition de 2 vecteurs, vérification CPU
+    - [x] Addition de 2 vecteurs, vérification CPU
     - [ ] Gérer les threads en trop
     - [ ] Encapsulation avec un `GpuBuffer` (RAII)
 - [ ] 02 — Matmul naïve
