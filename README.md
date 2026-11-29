@@ -86,7 +86,7 @@ hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
     - [x] Classes et RAII
 - [ ] 01 — Addition de vecteurs
     - [x] `printf` avec un seul thread GPU
-    - [ ] Afficher les indices de threads dans plusieurs blocs
+    - [x] Afficher les indices de threads dans plusieurs blocs
     - [ ] Allocation d'un tableau sur GPU, copie, libération
     - [ ] Addition de 2 vecteurs, vérification CPU
     - [ ] Gérer les threads en trop
