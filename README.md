@@ -85,6 +85,12 @@ hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
     - [x] C++ : références, new/delete, std::vector
     - [x] Classes et RAII
 - [ ] 01 — Addition de vecteurs
+    - [ ] `printf` avec un seul thread GPU
+    - [ ] Afficher les indices de threads dans plusieurs blocs
+    - [ ] Allocation d'un tableau sur GPU, copie, libération
+    - [ ] Addition de 2 vecteurs, vérification CPU
+    - [ ] Gérer les threads en trop
+    - [ ] Encapsulation avec un `GpuBuffer` (RAII)
 - [ ] 02 — Matmul naïve
 - [ ] 03 — Matmul avec mémoire partagée
 - [ ] 04 — Timing avec hipEvent
