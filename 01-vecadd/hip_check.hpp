@@ -12,6 +12,6 @@ struct HipCallFailed {};
             std::fprintf(stderr, "%s:%d : %s : %s\n",                        \
                         __FILE__, __LINE__, #call,                           \
                         hipGetErrorString(hip_status));                      \
-            throw HipCallFailed{};                                           \
+            return 1;                                                        \
         }                                                                    \
     } while (false)
