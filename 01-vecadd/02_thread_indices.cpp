@@ -1,5 +1,4 @@
 #include <cstdio>
-#include <hip/amd_detail/amd_hip_runtime.h>
 #include <hip/hip_runtime.h>
 
 __global__ void hello() {
