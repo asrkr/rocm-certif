@@ -28,14 +28,15 @@ Je pars du C/C++ de base et j'avance jusqu'à l'optimisation et au profiling de 
 
 ```
 rocm-certif/
-├── 00-intro-c-cpp/        # (Ré)introduction au C et au C++, sans GPU
-├── 01-vecadd/      # Premier kernel HIP : addition de vecteurs
-├── 02-matmul-naive/# Multiplication de matrices naïve
-├── 03-matmul-shared/      # Tiling avec la mémoire partagée (__shared__)
-├── 04-timing/      # Mesure de performance avec hipEvent
-├── 05-profiling/   # Profiling avec rocprofv3
-├── 06-hipify/      # Portage CUDA → HIP
-├── compile_flags.txt      # Configuration clangd
+├── 00-intro-c-cpp/         # (Ré)introduction au C et au C++, sans GPU
+├── 01-vecadd/              # Premier kernel HIP : addition de vecteurs
+├── 02-matmul-naive/        # Multiplication de matrices naïve
+├── 03-matmul-shared/       # Tiling avec la mémoire partagée (__shared__)
+├── 04-timing/              # Mesure de performance avec hipEvent
+├── 05-profiling/           # Profiling avec rocprofv3
+├── 06-hipify/              # Portage CUDA → HIP
+├── .clangd                 # Règles d'autocomplétion clangd
+├── compile_flags.txt       # Configuration clangd
 └── README.md
 ```
 
@@ -71,6 +72,8 @@ hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
 > ⚠️ Compiler HIP **hors du venv PyTorch** (`deactivate`) ou appeler `usr/bin/hipcc` : le `hipcc` du venv ne trouve pas les bibliothèques ROCm du device.
 
 ## clangd et `compile_flags.txt`
+
+Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` par clangd lors de l'autocomplétion (`HeaderInsertion: Never`).
 
 `compile_flags.txt` n'est lu que par **clangd** (analyse dans l'éditeur), jamais par les compilateurs. clangd utilise le fichier le plus proche en remontant les dossiers :
 
@@ -108,7 +111,7 @@ hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
 | `05_references.cpp` | Références C++ |
 | `06_new_delete.cpp` | `new[]` / `delete[]` |
 | `07_vector.cpp` | `std::vector`, boucles par valeur et par référence |
-| `08_raii.cpp` | Classe RAII, copie interditen (double free) |
+| `08_raii.cpp` | Classe RAII, copie interdite (double free) |
 
 ## Ressources
 
