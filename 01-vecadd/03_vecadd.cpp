@@ -40,6 +40,7 @@ int main() {
     constexpr int nb_blocs = (N + threads - 1) / threads;
 
     vecadd<<<nb_blocs, threads>>>(d_a, d_b, d_c, N);
+    HIP_CHECK(hipGetLastError());
     HIP_CHECK(hipDeviceSynchronize());
 
     HIP_CHECK(hipMemcpy(h_c.data(), d_c, bytes, hipMemcpyDeviceToHost));
