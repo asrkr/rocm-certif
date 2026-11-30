@@ -36,6 +36,8 @@ rocm-certif/
 ├── 05-profiling/           # Profiling avec rocprofv3
 ├── 06-hipify/              # Portage CUDA → HIP
 ├── include/                # En-têtes partagées entre les étapes
+│   ├── gpu_buffer.hpp      # GpuBuffer (mémoire GPU en RAII)
+│   └── hip_check.hpp       # Macro HIP_CHECK
 ├── .clangd                 # Règles d'autocomplétion clangd
 ├── compile_flags.txt       # Configuration clangd
 └── README.md
@@ -67,10 +69,12 @@ g++ -std=c++20 -Wall -Wextra -g -fsanitize=address 00-intro-c-cpp/fichier.cpp -o
 **HIP (dossiers 01 et suivants)** :
 
 ```bash
-hipcc --offload-arch=gfx1201 -Wall -Wextra -g -I include fichier.cpp -o build/fichier
+hipcc --offload-arch=gfx1201 -Wall -Wextra -g -I include dossier/fichier.cpp -o dossier/build/fichier
 ```
 
-> ⚠️ Compiler HIP **hors du venv PyTorch** (`deactivate`) ou appeler `usr/bin/hipcc` : le `hipcc` du venv ne trouve pas les bibliothèques ROCm du device.
+Les commandes se lancent à la racine du repo.
+
+> ⚠️ Compiler HIP **hors du venv PyTorch** (`deactivate`) ou appeler `/usr/bin/hipcc` : le `hipcc` du venv ne trouve pas les bibliothèques ROCm du device.
 
 ## clangd et `compile_flags.txt`
 
@@ -95,6 +99,12 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Vérification d'erreurs (HIP_CHECK)
     - [x] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
+    - [ ] Stockage d'une matrice en mémoire
+    - [ ] Matmul de référence sur CPU
+    - [ ] Grille et blocs 2D
+    - [ ] Kernel matmul naïf (un thread par élément)
+    - [ ] Vérification GPU vs CPU avec tolérance
+    - [ ] Tailles non multiples du bloc et matrices non-carrées
 - [ ] 03 — Matmul avec mémoire partagée
 - [ ] 04 — Timing avec hipEvent
 - [ ] 05 — Profiling rocprofv3
@@ -112,6 +122,17 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
 | `06_new_delete.cpp` | `new[]` / `delete[]` |
 | `07_vector.cpp` | `std::vector`, boucles par valeur et par référence |
 | `08_raii.cpp` | Classe RAII, copie interdite (double free) |
+
+### Contenu du dossier 01
+
+| Fichier | Notion |
+|---|---|
+| `01_hello.cpp` | Premier kernel, `threadIdx`, `blockIdx`, `blockDim`, indice global |
+| `02_memcpy.cpp` | Aller-retour host/device (`hipMalloc`, `hipMemcpy`, `hipFree`) |
+| `03_vecadd.cpp` | Kernel vecadd, nombre de blocs arrondi au-dessus, garde `if (i < n)` |
+| `04_erreurs.cpp` | Lecture d'un `hipError_t` avec `hipGetErrorString` |
+| `05_hip_check.cpp` | Macro `HIP_CHECK` (fichier et ligne de l'erreur) |
+| `06_gpubuffer.cpp` | Mémoire GPU en RAII avec `GpuBuffer` |
 
 ## Ressources
 
