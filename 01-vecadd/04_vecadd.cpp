@@ -50,5 +50,5 @@ int main() {
     }
     std::printf("}\n");
     
-    return erreurs = 0 ? 0 : 1;
+    return erreurs == 0 ? 0 : 1;
 }
