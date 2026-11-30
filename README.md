@@ -88,12 +88,12 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] malloc / free
     - [x] C++ : références, new/delete, std::vector
     - [x] Classes et RAII
-- [ ] 01 — Addition de vecteurs
+- [x] 01 — Addition de vecteurs
     - [x] Modèle d'exécution : kernel, threads, blocs, grille
     - [x] Mémoire host/device : hipMalloc, hipMemcpy, hipFree
     - [x] Kernel vecadd complet et vérification
     - [x] Vérification d'erreurs (HIP_CHECK)
-    - [ ] GpuBuffer en RAII
+    - [x] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
 - [ ] 03 — Matmul avec mémoire partagée
 - [ ] 04 — Timing avec hipEvent
