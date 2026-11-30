@@ -90,7 +90,7 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
 - [ ] 01 — Addition de vecteurs
     - [x] Modèle d'exécution : kernel, threads, blocs, grille
     - [x] Mémoire host/device : hipMalloc, hipMemcpy, hipFree
-    - [ ] Kernel vecadd complet et vérification
+    - [x] Kernel vecadd complet et vérification
     - [ ] Vérification d'erreurs (HIP_CHECK)
     - [ ] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
