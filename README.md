@@ -88,10 +88,10 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] C++ : références, new/delete, std::vector
     - [x] Classes et RAII
 - [ ] 01 — Addition de vecteurs
-    - [x] `printf` avec un seul thread GPU
-    - [x] Afficher les indices de threads dans plusieurs blocs
-    - [x] Allocation d'un tableau sur GPU, copie, libération
-    - [x] Addition de 2 vecteurs, vérification CPU
+    - [ ] `printf` avec un seul thread GPU
+    - [ ] Afficher les indices de threads dans plusieurs blocs
+    - [ ] Allocation d'un tableau sur GPU, copie, libération
+    - [ ] Addition de 2 vecteurs, vérification CPU
     - [ ] Gérer les threads en trop
     - [ ] Encapsulation avec un `GpuBuffer` (RAII)
 - [ ] 02 — Matmul naïve
