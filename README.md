@@ -66,7 +66,7 @@ g++ -std=c++20 -Wall -Wextra -g -fsanitize=address 00-intro-c-cpp/fichier.cpp -o
 **HIP (dossiers 01 et suivants)** :
 
 ```bash
-hipcc --offload-arch=gfx1201 fichier.cpp -o build/fichier
+hipcc --offload-arch=gfx1201 -Wall -Wextra -g fichier.cpp -o build/fichier
 ```
 
 > ⚠️ Compiler HIP **hors du venv PyTorch** (`deactivate`) ou appeler `usr/bin/hipcc` : le `hipcc` du venv ne trouve pas les bibliothèques ROCm du device.
@@ -88,12 +88,11 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] C++ : références, new/delete, std::vector
     - [x] Classes et RAII
 - [ ] 01 — Addition de vecteurs
-    - [ ] `printf` avec un seul thread GPU
-    - [ ] Afficher les indices de threads dans plusieurs blocs
-    - [ ] Allocation d'un tableau sur GPU, copie, libération
-    - [ ] Addition de 2 vecteurs, vérification CPU
-    - [ ] Gérer les threads en trop
-    - [ ] Encapsulation avec un `GpuBuffer` (RAII)
+    - [x] Modèle d'exécution : kernel, threads, blocs, grille
+    - [ ] Mémoire host/device : hipMalloc, hipMemcpy, hipFree
+    - [ ] Kernel vecadd complet et vérification
+    - [ ] Vérification d'erreurs (HIP_CHECK)
+    - [ ] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
 - [ ] 03 — Matmul avec mémoire partagée
 - [ ] 04 — Timing avec hipEvent
