@@ -1,7 +1,8 @@
-#include <hip/hip_runtime.h>
 #include <cstddef>
 #include <iostream>
 #include <vector>
+
+#include <hip/hip_runtime.h>
 
 #include "hip_check.hpp"
 

@@ -1,5 +1,6 @@
-#include <hip/hip_runtime.h>
 #include <cstddef>
+
+#include <hip/hip_runtime.h>
 
 #include "hip_check.hpp"
 

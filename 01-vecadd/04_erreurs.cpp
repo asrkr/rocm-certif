@@ -1,6 +1,7 @@
-#include <hip/hip_runtime.h>
 #include <cstddef>
 #include <iostream>
+
+#include <hip/hip_runtime.h>
 
 int main() {
     int* d_buf = nullptr;
