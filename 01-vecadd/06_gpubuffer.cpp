@@ -4,29 +4,8 @@
 
 #include <hip/hip_runtime.h>
 
+#include "gpu_buffer.hpp"
 #include "hip_check.hpp"
-
-class GpuBuffer {
-public:
-    GpuBuffer(std::size_t n) : n_(n) {
-        HIP_CHECK(hipMalloc(&data_, bytes()));
-    }
-
-    ~GpuBuffer() {
-        (void)hipFree(data_);
-    }
-    
-    GpuBuffer(const GpuBuffer&) = delete;
-    GpuBuffer& operator=(const GpuBuffer&) = delete;
-
-    float* data() { return data_; }
-    std::size_t size() const { return n_; }
-    std::size_t bytes() const { return n_ * sizeof(float); }
-
-private:
-    float* data_ = nullptr;
-    std::size_t n_;
-};
 
 __global__ void vecadd(const float* a, const float* b, float* c, std::size_t n) {
     unsigned int index = blockDim.x * blockIdx.x + threadIdx.x;
