@@ -3,6 +3,8 @@
 #include <iostream>
 #include <vector>
 
+#include "hip_check.hpp"
+
 __global__ void vecadd(const float* a, const float* b, float* c, std::size_t n) {
     unsigned int index = blockDim.x * blockIdx.x + threadIdx.x;
     if (index < n) {
@@ -25,22 +27,22 @@ int main() {
     std::vector<float> h_c(N);
 
     float* d_a = nullptr;
-    hipMalloc(&d_a, bytes);
+    HIP_CHECK(hipMalloc(&d_a, bytes));
     float* d_b = nullptr;
-    hipMalloc(&d_b, bytes);
+    HIP_CHECK(hipMalloc(&d_b, bytes));
     float* d_c = nullptr;
-    hipMalloc(&d_c, bytes);
+    HIP_CHECK(hipMalloc(&d_c, bytes));
 
-    hipMemcpy(d_a, h_a.data(), bytes, hipMemcpyHostToDevice);
-    hipMemcpy(d_b, h_b.data(), bytes, hipMemcpyHostToDevice);
+    HIP_CHECK(hipMemcpy(d_a, h_a.data(), bytes, hipMemcpyHostToDevice));
+    HIP_CHECK(hipMemcpy(d_b, h_b.data(), bytes, hipMemcpyHostToDevice));
 
     constexpr int threads = 256;
     constexpr int nb_blocs = (N + threads - 1) / threads;
 
     vecadd<<<nb_blocs, threads>>>(d_a, d_b, d_c, N);
-    hipDeviceSynchronize();
+    HIP_CHECK(hipDeviceSynchronize());
 
-    hipMemcpy(h_c.data(), d_c, bytes, hipMemcpyDeviceToHost);
+    HIP_CHECK(hipMemcpy(h_c.data(), d_c, bytes, hipMemcpyDeviceToHost));
 
     int erreurs = 0;
     for (std::size_t i = 0; i < N; i++) {
@@ -54,9 +56,9 @@ int main() {
         std::cout << "Aucune erreur détectée !\n";
     }
 
-    hipFree(d_a);
-    hipFree(d_b);
-    hipFree(d_c);
-    
+    HIP_CHECK(hipFree(d_a));
+    HIP_CHECK(hipFree(d_b));
+    HIP_CHECK(hipFree(d_c));
+
     return 0;
 }

@@ -1,6 +1,8 @@
 #include <hip/hip_runtime.h>
 #include <cstdio>
 
+#include "hip_check.hpp"
+
 __global__ void hello() {
     unsigned int index = blockDim.x * blockIdx.x + threadIdx.x;
     printf("Hello from thread %u (%u, %u)\n", index, blockIdx.x, threadIdx.x);
@@ -8,6 +10,6 @@ __global__ void hello() {
 
 int main() {
     hello<<<2, 4>>>();
-    hipDeviceSynchronize();
+    HIP_CHECK(hipDeviceSynchronize());
     return 0;
 }
