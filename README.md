@@ -35,6 +35,7 @@ rocm-certif/
 ├── 04-timing/              # Mesure de performance avec hipEvent
 ├── 05-profiling/           # Profiling avec rocprofv3
 ├── 06-hipify/              # Portage CUDA → HIP
+├── include/                # En-têtes partagées entre les étapes
 ├── .clangd                 # Règles d'autocomplétion clangd
 ├── compile_flags.txt       # Configuration clangd
 └── README.md
@@ -66,7 +67,7 @@ g++ -std=c++20 -Wall -Wextra -g -fsanitize=address 00-intro-c-cpp/fichier.cpp -o
 **HIP (dossiers 01 et suivants)** :
 
 ```bash
-hipcc --offload-arch=gfx1201 -Wall -Wextra -g fichier.cpp -o build/fichier
+hipcc --offload-arch=gfx1201 -Wall -Wextra -g -I include fichier.cpp -o build/fichier
 ```
 
 > ⚠️ Compiler HIP **hors du venv PyTorch** (`deactivate`) ou appeler `usr/bin/hipcc` : le `hipcc` du venv ne trouve pas les bibliothèques ROCm du device.
@@ -77,7 +78,7 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
 
 `compile_flags.txt` n'est lu que par **clangd** (analyse dans l'éditeur), jamais par les compilateurs. clangd utilise le fichier le plus proche en remontant les dossiers :
 
-- la racine contient la config HIP (`-x hip`, `--offload-arch=gfx1201`, `--rocm-path=...`, `-nogpulib`) utilisée par défaut,
+- la racine contient la config HIP (`-x hip`, `--offload-arch=gfx1201`, `--rocm-path=...`, `-nogpulib`, `-Iinclude`) utilisée par défaut,
 - `00-intro-c-cpp/` a son propre fichier (`-Wall -Wextra`), pour que les `.c` soient analysés comme du C et les `.cpp` comme du C++. 
 
 ## Avancement
@@ -91,7 +92,7 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Modèle d'exécution : kernel, threads, blocs, grille
     - [x] Mémoire host/device : hipMalloc, hipMemcpy, hipFree
     - [x] Kernel vecadd complet et vérification
-    - [ ] Vérification d'erreurs (HIP_CHECK)
+    - [x] Vérification d'erreurs (HIP_CHECK)
     - [ ] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
 - [ ] 03 — Matmul avec mémoire partagée
