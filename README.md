@@ -100,7 +100,7 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] GpuBuffer en RAII
 - [ ] 02 — Matmul naïve
     - [x] Stockage d'une matrice en mémoire
-    - [ ] Matmul de référence sur CPU
+    - [x] Matmul de référence sur CPU
     - [ ] Grille et blocs 2D
     - [ ] Kernel matmul naïf (un thread par élément)
     - [ ] Vérification GPU vs CPU avec tolérance
