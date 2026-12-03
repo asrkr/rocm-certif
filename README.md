@@ -98,13 +98,13 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Kernel vecadd complet et vérification
     - [x] Vérification d'erreurs (HIP_CHECK)
     - [x] GpuBuffer en RAII
-- [ ] 02 — Matmul naïve
+- [x] 02 — Matmul naïve
     - [x] Stockage d'une matrice en mémoire
     - [x] Matmul de référence sur CPU
-    - [ ] Grille et blocs 2D
-    - [ ] Kernel matmul naïf (un thread par élément)
-    - [ ] Vérification GPU vs CPU avec tolérance
-    - [ ] Tailles non multiples du bloc et matrices non-carrées
+    - [x] Grille et blocs 2D
+    - [x] Kernel matmul naïf (un thread par élément)
+    - [x] Vérification GPU vs CPU avec tolérance
+    - [x] Tailles non multiples du bloc et matrices non-carrées
 - [ ] 03 — Matmul avec mémoire partagée
 - [ ] 04 — Timing avec hipEvent
 - [ ] 05 — Profiling rocprofv3
