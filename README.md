@@ -106,6 +106,12 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Vérification GPU vs CPU avec tolérance
     - [x] Tailles non multiples du bloc et matrices non-carrées
 - [ ] 03 — Matmul avec mémoire partagée
+    - [ ] Hiérarchie mémoire : registres, mémoire partagée (LDS) et globale
+    - [ ] Lectures redondantes dans la matmul naïve
+    - [ ] Principe du tiling (découpage en tuiles)
+    - [ ] `__shared__` et `_syncthreads()`
+    - [ ] Kernel matmul tilé
+    - [ ] Vérification vs CPU (tailles non multiples de la tuile)
 - [ ] 04 — Timing avec hipEvent
 - [ ] 05 — Profiling rocprofv3
 - [ ] 06 — hipify
@@ -133,6 +139,15 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
 | `04_erreurs.cpp` | Lecture d'un `hipError_t` avec `hipGetErrorString` |
 | `05_hip_check.cpp` | Macro `HIP_CHECK` (fichier et ligne de l'erreur) |
 | `06_gpubuffer.cpp` | Mémoire GPU en RAII avec `GpuBuffer` |
+
+### Contenu du dossier 02
+
+| Fichier | Notion |
+|---|---|
+| `01_layout.cpp` | Matrice stockée en row-major, indice `i * nb_colonnes + j` |
+| `02_matmul_cpu.cpp` | Matmul de référence sur CPU : (A : MxK, B : KxN) |
+| `03_grid2d.cpp` | Grille et blocs 2D avec `dim3`, calcul de `row` / `col` |
+| `04_matmul_gpu.cpp` | Kernel matmul naïf, grille arrondie au-dessus, vérification avec tolérance |
 
 ## Ressources
 
