@@ -45,3 +45,17 @@ Un bloc de 16 $\times$ 16 threads calcule un carré de 16 $\times$ 16 cases de C
 Il n'a besoin que de **16 lignes de A** et **16 colonnes de B**.
 
 → Les threads du bloc chargent ces données **une seule fois** depuis la VRAM vers la LDS, puis chacun les relit dans la LDS (rapide) au lieu de retourner en VRAM.
+
+## Pourquoi découper en tuiles
+
+Un bloc 16 × 16 a besoin de 16 lignes de A (et 16 colonnes de B).
+Avec K = 4096 : 16 × 4096 = 65 536 float = 256 Ko → ne tient pas dans la LDS (~64 Ko).
+
+Solution : couper la somme sur p en paquets de 16 (le résultat ne change pas).
+Pour chaque paquet, le bloc charge en LDS :
+- une tuile de A : ses 16 lignes, mais seulement les 16 colonnes du paquet ;
+- une tuile de B : ses 16 colonnes, mais seulement les 16 lignes du paquet.
+
+Une tuile 16 × 16 = 1 Ko, deux tuiles = 2 Ko → ça rentre largement.
+Nombre de paquets : K / 16 (256 pour K = 4096).
+Chaque thread garde son `s` dans un registre d'un paquet à l'autre, et écrit C une seule fois à la fin.

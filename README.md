@@ -32,6 +32,7 @@ rocm-certif/
 ├── 01-vecadd/              # Premier kernel HIP : addition de vecteurs
 ├── 02-matmul-naive/        # Multiplication de matrices naïve
 ├── 03-matmul-shared/       # Tiling avec la mémoire partagée (__shared__)
+│   └── NOTES.md            # Hiérarchie mémoire, lectures redondantes, tiling
 ├── 04-timing/              # Mesure de performance avec hipEvent
 ├── 05-profiling/           # Profiling avec rocprofv3
 ├── 06-hipify/              # Portage CUDA → HIP
@@ -106,10 +107,10 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Vérification GPU vs CPU avec tolérance
     - [x] Tailles non multiples du bloc et matrices non-carrées
 - [ ] 03 — Matmul avec mémoire partagée
-    - [ ] Hiérarchie mémoire : registres, mémoire partagée (LDS) et globale
-    - [ ] Lectures redondantes dans la matmul naïve
-    - [ ] Principe du tiling (découpage en tuiles)
-    - [ ] `__shared__` et `_syncthreads()`
+    - [x] Hiérarchie mémoire : registres, mémoire partagée (LDS) et globale
+    - [x] Lectures redondantes dans la matmul naïve
+    - [x] Principe du tiling (découpage en tuiles)
+    - [ ] `__shared__` et `__syncthreads()`
     - [ ] Kernel matmul tilé
     - [ ] Vérification vs CPU (tailles non multiples de la tuile)
 - [ ] 04 — Timing avec hipEvent
