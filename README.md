@@ -110,8 +110,8 @@ Le fichier `.clangd` à la racine désactive l'ajout automatique de `#include` p
     - [x] Hiérarchie mémoire : registres, mémoire partagée (LDS) et globale
     - [x] Lectures redondantes dans la matmul naïve
     - [x] Principe du tiling (découpage en tuiles)
-    - [ ] `__shared__` et `__syncthreads()`
-    - [ ] Kernel matmul tilé
+    - [x] `__shared__` et `__syncthreads()`
+    - [x] Kernel matmul tilé
     - [ ] Vérification vs CPU (tailles non multiples de la tuile)
 - [ ] 04 — Timing avec hipEvent
 - [ ] 05 — Profiling rocprofv3
